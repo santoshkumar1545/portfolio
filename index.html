@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karanam Venkata Santosh Kumar | Data Engineer &amp; Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Karanam Venkata Santosh Kumar — Computer Science student skilled in Python, SQL, Machine Learning, Cloud, and Enterprise Systems."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Ambient Dragon Ball Scene, Ki Particles & Radar Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-scene"></div>
+    <div class="bg-scrim"></div>
+    <canvas class="bg-ki-canvas" id="ki-canvas"></canvas>
+    <div class="bg-radar"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Karanam Venkata Santosh Kumar Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="db-stars" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="8.5,5.5 9.2,7.3 11.1,7.3 9.6,8.4 10.2,10.2 8.5,9.1 6.8,10.2 7.4,8.4 5.9,7.3 7.8,7.3" />
+            <polygon points="15.5,5.5 16.2,7.3 18.1,7.3 16.6,8.4 17.2,10.2 15.5,9.1 13.8,10.2 14.4,8.4 12.9,7.3 14.8,7.3" />
+            <polygon points="8.5,13 9.2,14.8 11.1,14.8 9.6,15.9 10.2,17.7 8.5,16.6 6.8,17.7 7.4,15.9 5.9,14.8 7.8,14.8" />
+            <polygon points="15.5,13 16.2,14.8 18.1,14.8 16.6,15.9 17.2,17.7 15.5,16.6 13.8,17.7 14.4,15.9 12.9,14.8 14.8,14.8" />
+          </svg>
+        </span>
+        <span class="brand-text">Santosh Kumar</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle light and dark theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="./Karanam%20Venkata%20Santosh%20Kumar_full%20resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-primary header-resume-btn"
+        >
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#credentials" class="mobile-nav-link">Credentials</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a
+          href="./Karanam%20Venkata%20Santosh%20Kumar_full%20resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary mobile-resume-btn"
+        >
+          View / Download Resume (PDF)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Data Engineer &amp; Software Developer Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Karanam Venkata<br />
+            <span class="text-gradient">Santosh Kumar</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Computer Science &amp; Engineering undergraduate skilled in <strong>Python</strong>,
+            <strong>SQL</strong>, <strong>Machine Learning</strong>, and enterprise backend platforms —
+            building scalable, data-driven solutions with measurable real-world impact.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <a
+              href="./Karanam%20Venkata%20Santosh%20Kumar_full%20resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Download Resume
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Developer and Professional Profiles">
+            <a
+              href="https://www.linkedin.com/in/karanam-venkata-santosh-kumar-75a9442b9/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/santoshkumar1545"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://leetcode.com/u/Santosh_kumar_18/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>LeetCode</span>
+            </a>
+            <a
+              href="https://www.hackerrank.com/profile/23A31A4433_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 17l6-6-6-6"></path>
+                <path d="M12 19h8"></path>
+              </svg>
+              <span>HackerRank</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img
+                src="./profile%20tcs.jpg"
+                alt="Portrait of Karanam Venkata Santosh Kumar"
+                class="portrait-img"
+                width="640"
+                height="800"
+              />
+            </div>
+            <div class="portrait-meta">
+              <div>
+                <p class="portrait-role">B.Tech CSE · 2023–2027</p>
+                <p class="portrait-org">Pragati Engineering College</p>
+              </div>
+              <span class="portrait-badge">CGPA 7.59</span>
+            </div>
+          </div>
+
+          <div class="metrics-strip" aria-label="Core Focus and Achievement Highlights">
+            <div class="metric-item">
+              <span class="metric-value">Python</span>
+              <span class="metric-label">&amp; SQL Core</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">AI / ML</span>
+              <span class="metric-label">Applied Systems</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">Cloud</span>
+              <span class="metric-label">GCP &amp; SAP</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">1st</span>
+              <span class="metric-label">Hackathon Prize</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Career Objective -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="section-eyebrow">Career Objective</div>
+          <div class="about-grid">
+            <div>
+              <h2 class="section-title">
+                Turning raw data and enterprise workflows into reliable systems.
+              </h2>
+            </div>
+            <div class="about-copy">
+              <p>
+                I am a motivated Computer Science student skilled in <strong>Python</strong>,
+                <strong>SQL</strong>, and <strong>Machine Learning</strong>, seeking a
+                <strong>Data Engineer</strong> or <strong>Software Developer</strong> role to build
+                scalable, data-driven solutions.
+              </p>
+              <p>
+                Across internships with <strong>Google AI/ML</strong>, <strong>Infosys Springboard</strong>,
+                and <strong>ServiceNow</strong>, I have delivered predictive models, sustainability-focused
+                recommendation engines, and automated enterprise ITSM workflows — backed by certifications
+                across AWS, Google, SAP, and Salesforce.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Experience</div>
+          <h2 class="section-title">Industry Internships</h2>
+          <p class="section-desc">
+            Hands-on engineering experience spanning enterprise workflow automation, applied AI, and ML pipelines.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-badge">Enterprise Workflows</span>
+                  <h3 class="timeline-role">ServiceNow Internship</h3>
+                </div>
+                <time class="timeline-date">Feb 2026 – Mar 2026</time>
+              </div>
+              <p class="timeline-summary">
+                Configured ServiceNow modules, customized forms, and automated ITSM workflows to streamline
+                enterprise request handling.
+              </p>
+              <div class="impact-pills">
+                <span class="impact-pill">Improved Service Request Processing</span>
+                <span class="impact-pill">ITSM Automation</span>
+                <span class="impact-pill">Form &amp; Module Configuration</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-badge">Applied AI &amp; Sustainability</span>
+                  <h3 class="timeline-role">Infosys Springboard Internship</h3>
+                </div>
+                <time class="timeline-date">Jan 2026 – Mar 2026</time>
+              </div>
+              <p class="timeline-summary">
+                Developed an AI-based sustainable packaging solution optimizing material selection for both cost
+                savings and environmental impact.
+              </p>
+              <div class="impact-pills">
+                <span class="impact-pill">Packaging Cost Optimization</span>
+                <span class="impact-pill">Material Selection Efficiency</span>
+                <span class="impact-pill">Carbon Footprint Reduction</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-badge">Machine Learning</span>
+                  <h3 class="timeline-role">Google AI/ML Internship</h3>
+                </div>
+                <time class="timeline-date">Oct 2025 – Dec 2025</time>
+              </div>
+              <p class="timeline-summary">
+                Built and evaluated machine learning models using Python and Scikit-learn, focusing on structured
+                data preprocessing and feature engineering.
+              </p>
+              <div class="impact-pills">
+                <span class="impact-pill">Model Evaluation &amp; Tuning</span>
+                <span class="impact-pill">Python &amp; Scikit-learn</span>
+                <span class="impact-pill">Feature Engineering</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header projects-header reveal">
+          <div>
+            <div class="section-eyebrow">Selected Work</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-desc">
+              Systems engineered across Generative AI, predictive analytics, smart infrastructure, and backend web APIs.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; ML</button>
+            <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; APIs</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-type">Generative AI · NLP</span>
+            </div>
+            <h3 class="project-title">AI Based RAG Assistant</h3>
+            <p class="project-desc">
+              Built an AI-based Retrieval-Augmented Generation (RAG) assistant for educational purposes to
+              retrieve relevant information from documents and generate accurate, grounded responses using language models.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Generative AI</span>
+              <span class="tag">RAG</span>
+              <span class="tag">NLP</span>
+              <span class="tag">Python</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-type">Predictive ML · Sustainability</span>
+            </div>
+            <h3 class="project-title">EcoPack AI Recommendation System</h3>
+            <p class="project-desc">
+              Built an intelligent recommendation system centered on environmental sustainability, integrating
+              carbon footprint estimation and packaging cost prediction models to guide optimal material choices.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Carbon &amp; Cost Models</span>
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-type">Applied AI · Optimization</span>
+            </div>
+            <h3 class="project-title">AI Smart Traffic Optimization System</h3>
+            <p class="project-desc">
+              Developed an AI-based traffic optimization system that monitors real-time traffic density across
+              multiple lanes and dynamically adjusts signal timing for better road utilization, reduced delays, and smarter traffic control.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Artificial Intelligence</span>
+              <span class="tag">Dynamic Scheduling</span>
+              <span class="tag">Python</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="backend">
+            <div class="project-top">
+              <span class="project-type">Backend Engineering · REST</span>
+            </div>
+            <h3 class="project-title">Car Rental System</h3>
+            <p class="project-desc">
+              Enhanced a Car Rental System using Java and Spring Boot featuring secure authentication and
+              real-time booking. Designed structured REST APIs for reservation management and improved overall system efficiency.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Java</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">REST API</span>
+              <span class="tag">Authentication</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Capabilities</div>
+          <h2 class="section-title">Technical Stack</h2>
+          <p class="section-desc">
+            Core computer science fundamentals paired with AI/ML frameworks, cloud infrastructure, and enterprise platforms.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">{ }</span>
+              <h3>Languages &amp; Core CS</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">OOPS</span>
+              <span class="skill-pill">DSA</span>
+              <span class="skill-pill">DBMS</span>
+              <span class="skill-pill">Computer Networks</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">AI</span>
+              <h3>AI, ML &amp; Data Science</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Artificial Intelligence</span>
+              <span class="skill-pill">Machine Learning</span>
+              <span class="skill-pill">Deep Learning</span>
+              <span class="skill-pill">NLP</span>
+              <span class="skill-pill">Generative AI</span>
+              <span class="skill-pill">Scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+              <h3>Web &amp; Backend APIs</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Flask</span>
+              <span class="skill-pill">Spring Boot</span>
+              <span class="skill-pill">REST API</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">DB</span>
+              <h3>Cloud, Data &amp; Enterprise</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Google Cloud Platform (GCP)</span>
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">MongoDB</span>
+              <span class="skill-pill">Power BI</span>
+              <span class="skill-pill">SAP S/4HANA</span>
+              <span class="skill-pill">SAP ABAP</span>
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Certifications & Achievements -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Background &amp; Recognition</div>
+          <h2 class="section-title">Education, Certifications &amp; Achievements</h2>
+        </div>
+
+        <div class="credentials-layout">
+          <div class="credentials-col reveal">
+            <div class="panel">
+              <h3 class="panel-title">Education</h3>
+              <div class="edu-list">
+                <div class="edu-item">
+                  <div class="edu-top">
+                    <h4>Pragati Engineering College</h4>
+                    <span class="edu-year">2023 – 2027</span>
+                  </div>
+                  <p class="edu-degree">B.Tech in Computer Science and Engineering</p>
+                  <span class="edu-score">CGPA: 7.59</span>
+                </div>
+
+                <div class="edu-item">
+                  <div class="edu-top">
+                    <h4>Sasi Junior College</h4>
+                    <span class="edu-year">2021 – 2023</span>
+                  </div>
+                  <p class="edu-degree">Higher Secondary (MPC)</p>
+                  <span class="edu-score">Score: 92%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Achievements &amp; Leadership</h3>
+              <ul class="achievement-list">
+                <li>
+                  <span class="achievement-badge">Winner</span>
+                  <div>
+                    <strong>First Prize — College-Level Hackathon</strong>
+                    <p>Recognized for building an innovative technical solution under competitive hackathon constraints.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="achievement-badge">Leadership</span>
+                  <div>
+                    <strong>BrainOvision Coordinator (2024–2025)</strong>
+                    <p>Coordinated technical events, student participation, and academic workshops across the academic year.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="credentials-col reveal">
+            <div class="panel panel-certs">
+              <h3 class="panel-title">Industry Certifications</h3>
+              <div class="cert-list">
+                <div class="cert-item">
+                  <span class="cert-issuer">SAP</span>
+                  <div>
+                    <h4>SAP Certified Associate – Back-End Developer – ABAP Cloud</h4>
+                    <p>Enterprise cloud backend development &amp; ABAP Cloud architecture</p>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <span class="cert-issuer">Salesforce</span>
+                  <div>
+                    <h4>Agentforce Specialist</h4>
+                    <p>Issued by Salesforce — autonomous AI agents &amp; platform workflows</p>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <span class="cert-issuer">AWS</span>
+                  <div>
+                    <h4>Data Engineering</h4>
+                    <p>Issued by Amazon Web Services — scalable data pipelines &amp; storage</p>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <span class="cert-issuer">Google</span>
+                  <div>
+                    <h4>Data Analytics</h4>
+                    <p>Issued by Google — data cleaning, analysis, and visualization</p>
+                  </div>
+                </div>
+                <div class="cert-item">
+                  <span class="cert-issuer">HackerRank</span>
+                  <div>
+                    <h4>Python Basics</h4>
+                    <p>Issued by HackerRank — foundational Python problem solving</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-info">
+            <div class="section-eyebrow">Let’s Connect</div>
+            <h2 class="section-title">Open to internships, full-time roles, and engineering collaborations.</h2>
+            <p class="contact-desc">
+              Looking for a motivated Data Engineer or Software Developer who brings Python, SQL, ML,
+              and enterprise system experience? Reach out directly via email or phone.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <span class="contact-label">Email</span>
+                <div class="contact-value-row">
+                  <a href="mailto:kvsantosh91@gmail.com" class="contact-link">kvsantosh91@gmail.com</a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="copy-email-btn"
+                    data-copy="kvsantosh91@gmail.com"
+                    aria-label="Copy email address"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-method">
+                <span class="contact-label">Phone</span>
+                <div class="contact-value-row">
+                  <a href="tel:+919390130982" class="contact-link">+91 9390130982</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3 class="form-title">Send a Quick Message</h3>
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-subject">Subject</label>
+              <input type="text" id="sender-subject" name="subject" placeholder="Data Engineer / SDE Opportunity" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Santosh, I'd love to connect regarding..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Compose Email</button>
+            <p class="form-note">Opens your default email client addressed to kvsantosh91@gmail.com</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="current-year"></span> Karanam Venkata Santosh Kumar. Built with precision.
+      </p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/karanam-venkata-santosh-kumar-75a9442b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/santoshkumar1545" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leetcode.com/u/Santosh_kumar_18/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="https://www.hackerrank.com/profile/23A31A4433_" target="_blank" rel="noopener noreferrer">HackerRank</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
